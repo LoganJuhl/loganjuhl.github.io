@@ -74,6 +74,7 @@ svg{display:block;width:1.2rem;height:1.2rem;flex:none;stroke:currentColor;strok
 [data-theme=dark] .mast-ridge{background-position:bottom;mix-blend-mode:screen}
 .home .mast-ridge{opacity:var(--arrival,0);visibility:hidden}
 .home .mast-ridge.arrived{visibility:visible}
+.home .mast-ridge.arrived:focus-visible{opacity:1}
 nav{gap:clamp(1.5rem,2.45vw,2.4rem);font-size:.9375rem;line-height:1.42;flex-wrap:wrap;letter-spacing:-.01em}
 nav a,.end a{display:inline-flex;align-items:center;min-height:2.75rem}
 nav [aria-current],.entries a:hover,nav a:hover,.end a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.32rem;text-decoration-thickness:1px}

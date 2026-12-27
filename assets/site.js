@@ -83,6 +83,11 @@ const readingLine = {
     const still = new URLSearchParams(location.search).has('static');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const forced = matchMedia('(forced-colors: active)');
+    // The ridge link can disappear before the media change event fires.
+    mark.addEventListener('blur',event=>{
+      if (!event.relatedTarget && (forced.matches || getComputedStyle(mark).visibility==='hidden'))
+        document.querySelector('.logo')?.focus({preventScroll:true});
+    });
     const pauseKey = 'logan-ridge-paused';
     let paused = false;
     function syncMotion() {
