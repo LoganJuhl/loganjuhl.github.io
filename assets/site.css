@@ -409,6 +409,14 @@ code{font:inherit}
   .skip:focus{top:calc(1rem + env(safe-area-inset-top,0px));left:calc(1rem + env(safe-area-inset-left,0px))}
   .end{padding-bottom:max(1.6rem,env(safe-area-inset-bottom,0px) + .5rem)}
 }
+/* Extend the two-row header's paper above its edge without moving the controls. */
+@media screen and (max-width:50rem){
+  .mast::before{
+    content:"";position:absolute;inset-inline:0;bottom:100%;
+    height:max(1rem,env(safe-area-inset-top,0px));
+    background-color:var(--paper);pointer-events:none
+  }
+}
 @media screen and (width > 57rem){
   .mast nav{column-gap:max(.8rem,clamp(1.5rem,2.45vw,2.4rem) - var(--inset) / 2)}
 }
