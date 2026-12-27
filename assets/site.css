@@ -424,7 +424,15 @@ code{font:inherit}
 @media print{
   :root,:root[data-theme=dark]{--paper:white;--body:black;--ink:black;--soft:#333;--accent:#222;--line:#aaa;--wash:#eee;--strong:#333;--gutter:0;--space:1.5rem}
   body{font-size:10pt;line-height:1.35}
-  .mast,.skip,.actions,.icon-btn,.pager,footer,.ridge,.contents,.switch,.report label,.link{display:none!important}
+  .resume .mast,.error .mast,.mast nav,.mast-ridge,.skip,.actions,.icon-btn,.pager,footer,.ridge,.contents,.switch,.report label,.report #rows,.link{display:none!important}
+  .mast{position:static!important}
+  .mast-row,.mast .logo{min-height:0;padding:0}
+  .report #browser,.report #corrected{display:block!important}
+  .report details::details-content{content-visibility:visible}
+  .report h3{margin:.5rem 0 .25rem}
+  .report summary{display:block}
+  .report summary,.report li,.report .sum{min-height:0;padding:.1rem 0}
+  .report ul,.report figcaption{margin-bottom:.25rem}
   .hero,.story,.split,.case-grid{display:block;padding:1rem 0}
   .hero h1,h1,.resume-header h1{font-size:32pt}
   .resume-header{padding:.5rem 0 1rem}
