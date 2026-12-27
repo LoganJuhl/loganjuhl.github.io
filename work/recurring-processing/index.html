@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Payroll and HR automation — Logan Juhl</title>
+  <meta name="description" content="How I traced a rejected payroll file, automated HR reporting and worked with IT on month-end and quarter-end processing at the University of Alaska System.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" as="font" href="../../assets/Newsreader-Latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../../assets/PublicSans-Regular.woff2" type="font/woff2" crossorigin>
+  <script src="../../assets/site.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="canonical" href="https://loganjuhl.com/work/recurring-processing/">
+  <meta property="og:title" content="Payroll and HR automation — Logan Juhl">
+  <meta property="og:description" content="How I traced a rejected payroll file, automated HR reporting and worked with IT on month-end and quarter-end processing at the University of Alaska System.">
+  <meta property="og:site_name" content="Logan McKinley Juhl">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loganjuhl.com/work/recurring-processing/">
+  <meta property="og:image" content="https://loganjuhl.com/assets/profile.png">
+  <meta property="og:image:alt" content="Logan McKinley Juhl, enterprise systems analyst, beside a point drawing of Mount Healy in Alaska.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="describedby" href="/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loganjuhl.com/work/recurring-processing/","url":"https://loganjuhl.com/work/recurring-processing/","name":"Payroll and HR automation — Logan Juhl","description":"How I traced a rejected payroll file, automated HR reporting and worked with IT on month-end and quarter-end processing at the University of Alaska System.","isPartOf":{"@id":"https://loganjuhl.com/#website"},"mainEntity":{"@type":"Article","@id":"https://loganjuhl.com/work/recurring-processing/#article","url":"https://loganjuhl.com/work/recurring-processing/","mainEntityOfPage":{"@id":"https://loganjuhl.com/work/recurring-processing/"},"headline":"The $0 deposit.","author":{"@type":"Person","@id":"https://loganjuhl.com/about/#person","name":"Logan McKinley Juhl","url":"https://loganjuhl.com/about/"},"about":{"@type":"Organization","name":"University of Alaska System"},"hasPart":[{"@type":"WebPageElement","@id":"https://loganjuhl.com/work/recurring-processing/#payroll","url":"https://loganjuhl.com/work/recurring-processing/#payroll","name":"Following the failed job"},{"@type":"WebPageElement","@id":"https://loganjuhl.com/work/recurring-processing/#reporting","url":"https://loganjuhl.com/work/recurring-processing/#reporting","name":"Automated Data Integrity Reporting"},{"@type":"WebPageElement","@id":"https://loganjuhl.com/work/recurring-processing/#closing","url":"https://loganjuhl.com/work/recurring-processing/#closing","name":"Closing the month and quarter"}]}}]}</script>
+</head>
+<body class="processing" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-row wrap">
+      <a class="logo" href="../../index.html#top"><span>Logan McKinley Juhl</span></a>
+      <nav aria-label="Main">
+        <a aria-current="location" href="../../index.html#work">Work</a>
+        <a href="../../notebook/index.html">Notebook</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../resume/index.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="mast-ridge" href="../../index.html#top" aria-label="Return to homepage"></a>
+      <button class="motion icon-btn" hidden type="button" aria-label="Pause ridgeline animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8.5 5.5v13m7-13v13"/>
+          <path class="play" d="M7 5l11 7-11 7Z"/>
+        </svg>
+      </button>
+      <button class="theme icon-btn" hidden type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.4"/>
+          <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" tabindex="-1" id="main">
+<article class="case">
+      <header class="case-head">
+        <p class="kicker">University of Alaska System <span>/</span> HR and payroll</p>
+        <h1>The $0 deposit.</h1>
+        <p class="lede">The entire direct deposit file was rejected, putting thousands of employees at risk of being paid late. I corrected the invalid ACH transaction code and built a report to flag zero-dollar deposits before payday.</p>
+      </header>
+      <div class="case-grid">
+        <div class="role-meta">
+          <h2>My role</h2> <p>HRIS Business Analyst</p> <p>Lead analyst for Banner HR and payroll</p>
+          <a class="link" href="../../resume/index.html#role-ua-ba">Full role</a>
+          <nav class="case-index" aria-label="Payroll and automation">
+            <a href="#payroll">The rejected file</a>
+            <a href="#reporting">HR data integrity</a>
+            <a href="#closing">Month-end and quarter-end</a>
+          </nav>
+        </div>
+        <div class="prose">
+          <h2 id="payroll">Following the failed job</h2>
+          <p>The failed job’s <code>.log</code> file pointed me to the rejected batch. I found a zero-dollar entry with an invalid ACH transaction code and opened a ticket with the vendor to confirm how we could safely resume processing.</p>
+          <p>Before we removed the entry, I needed to know whether someone was missing a payment. I used SQL to trace it back through payroll to a split direct deposit. Sure enough, one portion was such a small percentage of the remaining pay that it rounded to $0.00.</p>
+          <p>Our applications team removed the zero-dollar entry and updated the file’s trailer record. With less than three hours left before the bank’s deadline, I coordinated resubmission. Everyone enrolled in direct deposit was paid on schedule.</p>
+          <p>I followed up with the employee to explain what had happened. Then I built and deployed an error report that flags zero-dollar deposits early in the pay week. It sends a detailed notice so the University of Alaska payroll team has time to investigate and resolve issues before the file goes to the bank.</p>
+
+          <h2 id="reporting">Automated Data Integrity Reporting</h2>
+          <p>An analyst used to run 15–18 reports from a laptop using SQL Developer or Toad. They had to save and rename each file, then email it to the team responsible for reviewing it. That work took two to three hours a month.</p>
+          <p>I independently built, configured and deployed an Automic chain that runs the SQL, captures the results and emails each report to the right team. The entire process runs without supervision and takes roughly six minutes from the first query to the last email.</p>
+          <p>Take the four tax checks that run before payroll. When a check flags a record, the subject matter expert (SME) responsible for it gets the details and correction steps in their inbox first thing in the morning. The SME can go straight to the record, fix the issue and move on to higher-value work.</p>
+
+          <h2 id="closing">Closing the month and quarter</h2>
+          <p>I did much of the groundwork for a separate Automic chain and worked with IT to automate month-end and quarter-end processing. The Pre-Month End Chain gave our team time to catch and correct errors before they could bring processing to a halt.</p>
+          <p>At month-end, an analyst could spend eight hours or more running reports, capturing results, notifying teams, coordinating corrections and waiting for replies. The scheduled work can now run unattended. The estimated savings across month-end and quarter-end processing come to <strong>over 24 staff hours per quarter</strong>.</p>
+          <a class="link" href="../../notebook/index.html#expert-time">Why I focus on protecting expert time</a>
+        </div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Case studies"><a class="link" href="../../index.html#work">All selected work</a> <a class="link" href="../../work/copy-all-note/index.html">Next · Copy All Note</a></nav>
+  </main>
+  <footer class="wrap" id="contact" tabindex="-1">
+    <div class="contact-grid">
+      <div><h2>Get in touch.</h2> <p>Have a role or a systems problem in mind? <br>Tell me what your team is working on.</p></div>
+      <div class="contact-details">
+        <div class="address"><a href="mailto:loganjuhl@proton.me">loganjuhl@proton.me</a>
+          <button type="button" hidden class="copy icon-btn" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg></button>
+          <span role="status" class="copy-status"></span>
+        </div>
+        <nav aria-label="Profiles and résumé">
+          <a href="https://www.linkedin.com/in/loganjuhl" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/LoganJuhl" rel="noreferrer">GitHub</a>
+          <a href="../../assets/downloads/Logan-Juhl-Resume.pdf" download>Résumé (PDF)</a>
+        </nav>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Logan McKinley Juhl</span> <a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

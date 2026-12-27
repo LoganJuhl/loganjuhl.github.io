@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>A detailed look at two reporting enhancements — Logan Juhl</title>
+  <meta name="description" content="How I corrected a salary total in the All Budget Report and cut load time for the Budget vs. Actuals Report by 57% in testing.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="preload" as="font" href="../../assets/Newsreader-Latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../../assets/PublicSans-Regular.woff2" type="font/woff2" crossorigin>
+  <script src="../../assets/site.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="canonical" href="https://loganjuhl.com/work/all-budget-report/">
+  <meta property="og:title" content="A detailed look at two reporting enhancements — Logan Juhl">
+  <meta property="og:description" content="How I corrected a salary total in the All Budget Report and cut load time for the Budget vs. Actuals Report by 57% in testing.">
+  <meta property="og:site_name" content="Logan McKinley Juhl">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loganjuhl.com/work/all-budget-report/">
+  <meta property="og:image" content="https://loganjuhl.com/assets/profile.png">
+  <meta property="og:image:alt" content="Logan McKinley Juhl, enterprise systems analyst, beside a point drawing of Mount Healy in Alaska.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="describedby" href="/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loganjuhl.com/work/all-budget-report/","url":"https://loganjuhl.com/work/all-budget-report/","name":"A detailed look at two reporting enhancements — Logan Juhl","description":"How I corrected a salary total in the All Budget Report and cut load time for the Budget vs. Actuals Report by 57% in testing.","isPartOf":{"@id":"https://loganjuhl.com/#website"},"mainEntity":{"@type":"Article","@id":"https://loganjuhl.com/work/all-budget-report/#article","url":"https://loganjuhl.com/work/all-budget-report/","mainEntityOfPage":{"@id":"https://loganjuhl.com/work/all-budget-report/"},"headline":"A detailed look at two reporting enhancements.","author":{"@type":"Person","@id":"https://loganjuhl.com/about/#person","name":"Logan McKinley Juhl","url":"https://loganjuhl.com/about/"},"about":{"@type":"Organization","name":"Boise State University"},"hasPart":[{"@type":"WebPageElement","@id":"https://loganjuhl.com/work/all-budget-report/#correction","url":"https://loganjuhl.com/work/all-budget-report/#correction","name":"One adjustment, counted twice"},{"@type":"WebPageElement","@id":"https://loganjuhl.com/work/all-budget-report/#performance","url":"https://loganjuhl.com/work/all-budget-report/#performance","name":"Calculating ahead of time"}]}}]}</script>
+</head>
+<body class="budget" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-row wrap">
+      <a class="logo" href="../../index.html#top"><span>Logan McKinley Juhl</span></a>
+      <nav aria-label="Main">
+        <a aria-current="location" href="../../index.html#work">Work</a>
+        <a href="../../notebook/index.html">Notebook</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../resume/index.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="mast-ridge" href="../../index.html#top" aria-label="Return to homepage"></a>
+      <button class="motion icon-btn" hidden type="button" aria-label="Pause ridgeline animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8.5 5.5v13m7-13v13"/>
+          <path class="play" d="M7 5l11 7-11 7Z"/>
+        </svg>
+      </button>
+      <button class="theme icon-btn" hidden type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.4"/>
+          <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" tabindex="-1" id="main">
+<article class="case">
+      <header class="case-head">
+        <p class="kicker">Boise State University <span>/</span> Axiom Budget</p>
+        <h1>A detailed look at two reporting enhancements.</h1>
+        <ol class="report-summary">
+          <li>
+            <a href="#correction">All Budget Report</a>
+            <p>I corrected inflated salary totals and restored the drill-down.</p>
+          </li>
+          <li>
+            <a href="#performance">Budget vs. Actuals Report</a>
+            <p>I scheduled position-level calculations to speed up the report.</p>
+          </li>
+        </ol>
+      </header>
+      <div class="case-grid">
+        <div class="role-meta report-role">
+          <h2>My role</h2> <p>Budget Systems Analyst</p> <p>Office of Budget and Planning</p>
+          <a class="link" href="../../resume/index.html#role-bsu">Full role</a>
+          <nav class="case-index" aria-label="Budget reports">
+            <a href="#correction">All Budget Report</a>
+            <a href="#performance">Budget vs. Actuals Report</a>
+          </nav>
+        </div>
+        <div class="prose">
+          <h2 id="correction">One adjustment, counted twice</h2>
+          <p>I was asked to investigate inflated salary totals in the All Budget Report. I traced the discrepancy to the vendor’s calculation. It counted the same salary adjustment twice.</p>
+          <p>I corrected the calculation so each adjustment counted once. I also restored the drill-down. If you’re looking at a salary total, you can open it and see which adjustments went into it.</p>
+          <p>Two different adjustments could each be worth $2,000. In this example there’s only one. Open Salary to see how counting Adjustment A twice took a $78,000 base to $82,000. Count it once and the salary comes to $80,000.</p>
+          <figure class="demo report">
+            <figcaption>Illustration with fictional amounts and entries</figcaption>
+            <div class="switch" role="group" aria-label="Compare budget calculations" hidden>
+              <button type="button" aria-pressed="true" data-view="browser">Reported</button>
+              <button type="button" aria-pressed="false" data-view="corrected">Corrected</button>
+              <button type="button" aria-pressed="false" data-view="rows">Excel rows</button>
+            </div>
+            <div id="browser">
+              <h3>With the duplicate</h3>
+              <details data-line="salary"><summary>Salary <span>$82,000</span></summary>
+                <ul><li>Base salary <span>$78,000</span></li> <li>Adjustment A <span>$2,000</span></li> <li class="duplicate">A counted again <span>$2,000</span></li></ul>
+              </details>
+              <details data-line="benefits"><summary>Benefits <span>$20,000</span></summary>
+                <ul><li>Insurance <span>$16,000</span></li> <li>Retirement <span>$4,000</span></li></ul>
+              </details>
+              <p class="sum">Reported total <span>$102,000</span></p>
+            </div>
+            <div id="corrected">
+              <h3>Each adjustment counted once</h3>
+              <details data-line="salary"><summary>Salary <span>$80,000</span></summary>
+                <ul><li>Base salary <span>$78,000</span></li> <li>Adjustment A <span>$2,000</span></li></ul>
+              </details>
+              <details data-line="benefits"><summary>Benefits <span>$20,000</span></summary>
+                <ul><li>Insurance <span>$16,000</span></li> <li>Retirement <span>$4,000</span></li></ul>
+              </details>
+              <p class="sum">Corrected total <span>$100,000</span></p>
+            </div>
+            <div id="rows">
+              <h3>Corrected Excel rows</h3>
+              <label hidden>Category <select><option value="">All categories</option> <option>Salary</option> <option>Benefits</option></select></label>
+              <table><thead><tr><th scope="col">Category</th> <th scope="col">Item</th> <th scope="col">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Salary</td> <td>Base salary</td> <td>$78,000</td></tr>
+                <tr><td>Salary</td> <td>Adjustment A</td> <td>$2,000</td></tr>
+                <tr><td>Benefits</td> <td>Insurance</td> <td>$16,000</td></tr>
+                <tr><td>Benefits</td> <td>Retirement</td> <td>$4,000</td></tr>
+              </tbody></table>
+              <p class="sum" aria-live="polite">Visible total <span>$100,000</span></p>
+            </div>
+          </figure>
+          <p class="report-end">I wanted the numbers to be easy to check wherever someone was working. I made the browser layout adapt to the screen and zoom level, and made the Excel export easier to sort and filter.</p>
+          <h2 id="performance">Calculating ahead of time</h2>
+          <p>While building SQL reports in Axiom, I noticed how much the time to compile and run a query could vary with its data source. That gave me an idea for the position-level budget-to-actuals report. How much of the work could I finish before anyone opened it?</p>
+          <p>I moved the calculations into a scheduled job that stores the results in a table. When someone opens the report, a single query reads the figures from that table.</p>
+          <figure class="timing benchmark">
+            <div><span>Before</span> <strong>30.9 sec</strong></div>
+            <div><span>After</span> <strong>13.2 sec</strong></div>
+            <figcaption>In testing, the position-level report took 17.7 fewer seconds to load, a 57% reduction.</figcaption>
+          </figure>
+          <p>Normally, the tradeoff with this kind of architecture is timing. A stored result is only as current as the last calculation.</p>
+          <p>That’s why I <a href="../../notebook/index.html#drawing-the-map">map the architecture before changing the system</a>. I knew when the source data refreshed. By matching the job to that schedule, I could make the report faster and keep the data just as fresh.</p>
+          <a class="link" href="../../notebook/index.html#verification">Why two feeds from the same program disagreed</a>
+        </div>
+      </div>
+    </article>
+    <nav class="pager" aria-label="Case studies"><a class="link" href="../../index.html#work">All selected work</a> <a class="link" href="../../work/recurring-processing/index.html">Next · HR and payroll</a></nav>
+  </main>
+  <footer class="wrap" id="contact" tabindex="-1">
+    <div class="contact-grid">
+      <div><h2>Get in touch.</h2> <p>Have a role or a systems problem in mind? <br>Tell me what your team is working on.</p></div>
+      <div class="contact-details">
+        <div class="address"><a href="mailto:loganjuhl@proton.me">loganjuhl@proton.me</a>
+          <button type="button" hidden class="copy icon-btn" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg></button>
+          <span role="status" class="copy-status"></span>
+        </div>
+        <nav aria-label="Profiles and résumé">
+          <a href="https://www.linkedin.com/in/loganjuhl" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/LoganJuhl" rel="noreferrer">GitHub</a>
+          <a href="../../assets/downloads/Logan-Juhl-Resume.pdf" download>Résumé (PDF)</a>
+        </nav>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Logan McKinley Juhl</span> <a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

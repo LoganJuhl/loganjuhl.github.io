@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Notebook and best practices — Logan McKinley Juhl</title>
+  <meta name="description" content="Five notes on how I map, investigate, test, and document enterprise systems.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" as="font" href="../assets/Newsreader-Latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../assets/PublicSans-Regular.woff2" type="font/woff2" crossorigin>
+  <script src="../assets/site.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="canonical" href="https://loganjuhl.com/notebook/">
+  <meta property="og:title" content="Notebook and best practices — Logan McKinley Juhl">
+  <meta property="og:description" content="Five notes on how I map, investigate, test, and document enterprise systems.">
+  <meta property="og:site_name" content="Logan McKinley Juhl">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loganjuhl.com/notebook/">
+  <meta property="og:image" content="https://loganjuhl.com/assets/profile.png">
+  <meta property="og:image:alt" content="Logan McKinley Juhl, enterprise systems analyst, beside a point drawing of Mount Healy in Alaska.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="describedby" href="/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://loganjuhl.com/notebook/","url":"https://loganjuhl.com/notebook/","name":"Notebook and best practices — Logan McKinley Juhl","description":"Five notes on how I map, investigate, test, and document enterprise systems.","isPartOf":{"@id":"https://loganjuhl.com/#website"},"author":{"@type":"Person","@id":"https://loganjuhl.com/about/#person","name":"Logan McKinley Juhl","url":"https://loganjuhl.com/about/"},"hasPart":[{"@type":"Article","@id":"https://loganjuhl.com/notebook/#drawing-the-map","url":"https://loganjuhl.com/notebook/#drawing-the-map","headline":"Map the architecture before changing the system","author":{"@id":"https://loganjuhl.com/about/#person"},"isPartOf":{"@id":"https://loganjuhl.com/notebook/"}},{"@type":"Article","@id":"https://loganjuhl.com/notebook/#upstream","url":"https://loganjuhl.com/notebook/#upstream","headline":"Find the Root Cause — How I approach identifying a solution","author":{"@id":"https://loganjuhl.com/about/#person"},"isPartOf":{"@id":"https://loganjuhl.com/notebook/"}},{"@type":"Article","@id":"https://loganjuhl.com/notebook/#expert-time","url":"https://loganjuhl.com/notebook/#expert-time","headline":"Protect SMEs’ time — I love this kind of work","author":{"@id":"https://loganjuhl.com/about/#person"},"isPartOf":{"@id":"https://loganjuhl.com/notebook/"}},{"@type":"Article","@id":"https://loganjuhl.com/notebook/#verification","url":"https://loganjuhl.com/notebook/#verification","headline":"Earn trust through verification","author":{"@id":"https://loganjuhl.com/about/#person"},"isPartOf":{"@id":"https://loganjuhl.com/notebook/"}},{"@type":"Article","@id":"https://loganjuhl.com/notebook/#leaving-context","url":"https://loganjuhl.com/notebook/#leaving-context","headline":"Document and invest in your knowledge base","author":{"@id":"https://loganjuhl.com/about/#person"},"isPartOf":{"@id":"https://loganjuhl.com/notebook/"}}]}]}</script>
+</head>
+<body class="notebook" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-row wrap">
+      <a class="logo" href="../index.html#top"><span>Logan McKinley Juhl</span></a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a aria-current="page" href="../notebook/index.html">Notebook</a>
+        <a href="../about/index.html">About</a>
+        <a href="../resume/index.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="mast-ridge" href="../index.html#top" aria-label="Return to homepage"></a>
+      <button class="motion icon-btn" hidden type="button" aria-label="Pause ridgeline animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8.5 5.5v13m7-13v13"/>
+          <path class="play" d="M7 5l11 7-11 7Z"/>
+        </svg>
+      </button>
+      <button class="theme icon-btn" hidden type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.4"/>
+          <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" tabindex="-1" id="main">
+<header class="case-head">
+      <h1>Notebook and best practices.</h1>
+      <p class="lede">A few things I’ve learned while working in and managing systems.</p>
+    </header>
+    <div class="case-grid notes">
+      <nav class="contents" aria-label="Notebook entries">
+        <a href="#drawing-the-map">Map the architecture</a>
+        <a href="#upstream">Find the root cause</a>
+        <a href="#expert-time">Protect SMEs’ time</a>
+        <a href="#verification">Checking the result</a>
+        <a href="#leaving-context">Build your knowledge base</a>
+      </nav>
+      <div class="prose">
+        <article id="drawing-the-map">
+          <h2>Map the architecture before changing the system.</h2>
+          <p>As a systems analyst, I need to understand the intended functionality of the system. I treat the configurations, customizations, updates, and enhancements already in place as deliberate choices. Before I change one, I want to know what problem it solved and who still depends on it.</p>
+          <p>I pick a field on a report and trace it back through the final table, the transformations, and the staging area to its source. Then I follow it downstream. Where else does that field show up?</p>
+          <p>With Mermaid diagrams (.mmd), I can put the current process and my proposal side by side. I can quickly show stakeholders where I’d make the change and which reports it would affect. I keep the current diagram in my <a href="#leaving-context">knowledge base</a> so I have a starting point the next time someone asks.</p>
+          <p>One of the first things I check in the ETL pipeline is how the data loads. Is it a full “rip and replace” that reloads the entire table? Or is it an upsert that updates matching rows and inserts new ones?</p>
+          <p>If a record shows up twice, the answer tells me where to look next. Did the file already contain a duplicate? Which fields did the upsert use to decide whether the record was new?</p>
+          <p>How do I keep it all straight while I’m spelunking? I keep the diagrams, table schemas, and relevant vendor documentation together in Obsidian. Piece by piece, I build a map of how the system works today.</p>
+          <p>On my own projects, I use retrieval-augmented generation (RAG) to bring relevant notes from Obsidian into a conversation with an AI assistant. When <a href="#leaving-context">my notes reflect the current state</a>, I can jump straight to brainstorming a solution or an enhancement.</p>
+        </article>
+        <article id="upstream">
+          <h2>Find the Root Cause <span class="note-subtitle">How I approach identifying a solution</span></h2>
+          <p>I follow the smoke until I can see the fire. I start with the 10,000-foot view. What was the system designed to do? What does the end user actually want it to do? I use my map to find the first place the two diverge.</p>
+          <p>Sometimes what looks like a defect is a business rule doing its job. The system may be protecting a security boundary. I often have to rethink my first solution to give the user what they need while keeping that safeguard in place.</p>
+          <p>In my experience, the most elegant solution can be a little more complex. Say a shared utility moves data into several tables, but only one needs a correction. Overhauling the utility could take weeks and require regression testing everywhere it runs. If I can fix the problem downstream in that one table, I can leave the other processes alone.</p>
+          <p>In short, sometimes a workaround is the right call. I document where the problem started and why we chose that fix so the next person can pick up where I left off.</p>
+        </article>
+        <article id="expert-time">
+          <h2>Protect SMEs’ time <span class="note-subtitle">I love this kind of work</span></h2>
+          <p>Early in my career, I’d map the existing workflow and isolate the logic behind the steps someone repeated by hand. Once I could show which steps we could automate, I’d build a case for the enhancement and submit a development request.</p>
+          <p>Today I can develop and deploy automations independently. The tools I use now let me get a working version in front of stakeholders much sooner. They can test it right away and tell me where the process differs from what we mapped or which edge case we missed.</p>
+          <p>The part I never rush is the walkthrough with the subject matter expert (SME). Before I write any code, I ask, “When would you do this differently, and why? Is that rule absolute, or are there exceptions?”</p>
+          <p>I map out those exceptions and make sure I understand the logic behind each one. Rushing through the business rules is a recipe for wasted work. Once I build the automation, I check it with an example I can work out by hand and compare the results with the manual process.</p>
+          <a class="link" href="../work/recurring-processing/index.html#reporting">How this worked at the University of Alaska</a>
+        </article>
+        <article id="verification">
+          <h2>Earn trust through verification.</h2>
+          <p>Two totals can agree even when the rows are wrong. A missing $100 entry and a duplicate $100 entry cancel each other out.</p>
+          <p>When a query gets difficult to follow, I break it into a smaller dry run. I want to see which records entered the process, how they matched, what dropped out, and where a value changed.</p>
+          <p>At Boise State, I used Python to compare two tables of salary and labor data before it reached Axiom. Each source had more than 65,000 rows. I ran an order-sensitive binary comparison in both directions. I checked table A against table B, then B against A, so I could catch records missing from either side.</p>
+          <p>I found 414 unmatched records and 14 differences in amounts.</p>
+          <p>The tricky part was that the numbers lined up most business days. I used WinMerge and VS Code to normalize the files, check whitespace and line endings, and see side by side which records dropped out. I had to repeat the comparison to narrow down the window when the actuals changed.</p>
+          <p>The question that helped was, “When did each system get its copy?” The same upstream program sent data to our team and the data warehouse at different times. When the actuals changed between deliveries, the two copies disagreed.</p>
+          <p>It took time to pin that down. When people can’t reconcile a report, it’s easy to conclude, “It must be the system.” Once that becomes the default explanation, every number is suspect. I wanted to be able to show people exactly what changed and when.</p>
+          <p>AI can help me ask better questions. It cannot sign off on my work for me.</p>
+        </article>
+        <article id="leaving-context">
+          <h2>Document and invest in your knowledge base.</h2>
+          <p>Six or ten months from now, someone will come back to this work. There’s a good chance it’ll be me, and by then I’ll have forgotten most of the details.</p>
+          <p>There are three things I want to be able to answer quickly. Where do I start? What depends on this? What did we already prove?</p>
+          <p>I shouldn’t have to relearn an entire utility, automation, process, or program to change one rule. The Markdown notes from my last review serve as a source of truth in my knowledge base. If someone asks me to change which rows a report includes, those notes should point me to the filter and tell me why it’s there.</p>
+          <p>When I finish a change, I go back through my working notes. I remove assumptions that turned out to be wrong, update the diagram, and make sure the supporting queries and comparison files are easy to find.</p>
+          <p>I want the documentation to describe the system that actually exists. It can look quite different from the version I thought I was going to build three days earlier.</p>
+          <p>I cannot control who will work on something next, but I can control what I leave behind for them.</p>
+        </article>
+      </div>
+    </div>
+    <nav class="pager" aria-label="Notebook navigation"><a class="link" href="../index.html#notebook">Back to the profile</a> <a class="link" href="#top">Notebook contents</a></nav>
+  </main>
+  <footer class="wrap" id="contact" tabindex="-1">
+    <div class="contact-grid">
+      <div><h2>Get in touch.</h2> <p>Have a role or a systems problem in mind? <br>Tell me what your team is working on.</p></div>
+      <div class="contact-details">
+        <div class="address"><a href="mailto:loganjuhl@proton.me">loganjuhl@proton.me</a>
+          <button type="button" hidden class="copy icon-btn" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg></button>
+          <span role="status" class="copy-status"></span>
+        </div>
+        <nav aria-label="Profiles and résumé">
+          <a href="https://www.linkedin.com/in/loganjuhl" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/LoganJuhl" rel="noreferrer">GitHub</a>
+          <a href="../assets/downloads/Logan-Juhl-Resume.pdf" download>Résumé (PDF)</a>
+        </nav>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Logan McKinley Juhl</span> <a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

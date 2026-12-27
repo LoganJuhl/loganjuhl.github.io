@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Logan McKinley Juhl — Enterprise Systems Analyst</title>
+  <meta name="description" content="I work on financial and HR systems at universities. Explore my work in enterprise budgeting, payroll automation, and independent software.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/Newsreader-Latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/PublicSans-Regular.woff2" type="font/woff2" crossorigin>
+  <script src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="canonical" href="https://loganjuhl.com/">
+  <meta property="og:title" content="Logan McKinley Juhl — Enterprise Systems Analyst">
+  <meta property="og:description" content="I work on financial and HR systems at universities. Explore my work in enterprise budgeting, payroll automation, and independent software.">
+  <meta property="og:site_name" content="Logan McKinley Juhl">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://loganjuhl.com/">
+  <meta property="og:image" content="https://loganjuhl.com/assets/profile.png">
+  <meta property="og:image:alt" content="Logan McKinley Juhl, enterprise systems analyst, beside a point drawing of Mount Healy in Alaska.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="assets/healy.js"></script>
+  <link rel="describedby" href="/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://loganjuhl.com/","url":"https://loganjuhl.com/","name":"Logan McKinley Juhl — Enterprise Systems Analyst","description":"I work on financial and HR systems at universities. Explore my work in enterprise budgeting, payroll automation, and independent software.","isPartOf":{"@id":"https://loganjuhl.com/#website"},"about":{"@id":"https://loganjuhl.com/about/#person"}},{"@type":"WebSite","@id":"https://loganjuhl.com/#website","name":"Logan McKinley Juhl","url":"https://loganjuhl.com/","author":{"@type":"Person","@id":"https://loganjuhl.com/about/#person","name":"Logan McKinley Juhl","url":"https://loganjuhl.com/about/"}}]}</script>
+</head>
+<body class="home" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-row wrap">
+      <a class="logo" href="#top"><span>Logan McKinley Juhl</span></a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="notebook/index.html">Notebook</a>
+        <a href="about/index.html">About</a>
+        <a href="resume/index.html">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="mast-ridge" href="#top" aria-label="Return to homepage"></a>
+      <button class="motion icon-btn" hidden type="button" aria-label="Pause ridgeline animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8.5 5.5v13m7-13v13"/>
+          <path class="play" d="M7 5l11 7-11 7Z"/>
+        </svg>
+      </button>
+      <button class="theme icon-btn" hidden type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.4"/>
+          <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap" tabindex="-1" id="main">
+<section class="hero" aria-labelledby="intro">
+      <div class="intro">
+        <h1 id="intro">Enterprise <br>systems analyst.</h1>
+        <p class="lead">I’m Logan, a Budget Systems Analyst at <span>Boise State University.</span> I manage Axiom Budget and its Oracle integrations. I use SQL and Python to reconcile data across systems. My favorite projects are the ones that save other people time and stress.</p>
+        <div class="actions">
+          <a class="primary" href="work/all-budget-report/index.html">Trace the salary discrepancy</a>
+          <a class="plain" href="resume/index.html">View résumé</a>
+        </div>
+      </div>
+      <div class="ridge">
+        <img src="assets/ridge.webp" width="1200" height="1520" alt="Mount Healy, Alaska, in winter. This was the view on my way to school.">
+        <div class="ridge-art" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work.</h2>
+      <article class="story">
+        <div>
+          <p class="kicker">Boise State University <span>/</span> <strong>All Budget Report</strong></p>
+          <h3><a href="work/all-budget-report/index.html">One adjustment, counted twice <small>(Missing Identifiers)</small></a></h3>
+          <p>I was asked to investigate inflated salary totals in Axiom Budget. I fixed a calculation that counted the same adjustment twice and restored the drill-down to individual entries.</p>
+          <a class="link" href="work/all-budget-report/index.html">Trace the salary total</a>
+        </div>
+        <div class="benchmark">
+          <p class="sample-label">Budget vs. Actuals Report</p>
+          <figure class="timing">
+            <div><span>Before</span> <strong>30.9 sec</strong></div>
+            <div><span>After</span> <strong>13.2 sec</strong></div>
+            <figcaption>I moved the position-level calculations to a scheduled job. Load time fell by 57% in testing.</figcaption>
+          </figure>
+          <a class="link" href="work/all-budget-report/index.html#performance">How I reduced load time</a>
+        </div>
+      </article>
+      <article class="story">
+        <div>
+          <p class="kicker">University of Alaska System <span>/</span> HR and payroll</p>
+          <h3><a href="work/recurring-processing/index.html">The $0 deposit</a></h3>
+          <p>I traced a rejected payroll file to a zero-dollar entry. With less than three hours to the bank’s deadline, I coordinated resubmission. Direct deposits stayed on schedule.</p>
+          <a class="link" href="work/recurring-processing/index.html">How I traced the rejection</a>
+        </div>
+        <div class="automation-summary">
+          <dl>
+            <div><dt>HR data integrity</dt> <dd>I built an Automic chain that runs 15–18 SQL reports, captures the results and emails them to the right teams. It saves about three hours of analyst time each month.</dd></div>
+            <div><dt>Month-end and quarter-end</dt> <dd>I worked with IT to automate closing tasks. Estimated savings exceed 24 staff hours per quarter.</dd></div>
+          </dl>
+          <a class="link" href="work/recurring-processing/index.html#reporting">Explore both automations</a>
+        </div>
+      </article>
+      <article class="story" id="copy">
+        <div>
+          <p class="kicker">Independent software <span>/</span> Obsidian</p>
+          <h3><a href="work/copy-all-note/index.html">Copy All Note</a></h3>
+          <p>I use Obsidian as a mind map to outline ideas and think through problems. Copying and pasting between Obsidian and an AI chat was clunky.</p>
+          <p>So I built a plugin that adds a button to the note header. One tap copies the entire note to your clipboard as Markdown.</p>
+          <a class="link" href="https://community.obsidian.md/plugins/copy-all-note" rel="noreferrer">View the plugin on Obsidian</a>
+        </div>
+        <div class="plugin-proof">
+          <a class="scorecard" href="https://community.obsidian.md/plugins/copy-all-note#scorecard" rel="noreferrer">
+            <span class="score-title">Obsidian Community scorecard</span>
+            <span class="score-source">Automated checks for version 0.1.3</span>
+            <span class="rating"><span>Health</span> <strong>Excellent</strong><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+            <span class="rating"><span>Review</span> <strong>Passed</strong><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+            <span class="score-date">Checked <time datetime="2026-12-20">Dec 20, 2026</time></span>
+          </a>
+          <a class="link" href="work/copy-all-note/index.html">Try the example and read the code</a>
+        </div>
+      </article>
+    </section>
+    <section class="split" id="notebook" aria-labelledby="notebook-title">
+      <div><h2 id="notebook-title">Notebook.</h2> <p>My thoughts and methods for problem solving.</p></div>
+      <div class="entries">
+        <a href="notebook/index.html#drawing-the-map">Map the architecture before changing the system.</a>
+        <a href="notebook/index.html#verification">Earn trust through verification. <small>“High-trust dividend” <span>— Stephen M. R. Covey</span></small></a>
+        <a href="notebook/index.html#expert-time">Protect <abbr title="subject matter experts">SMEs</abbr>’ time.</a>
+        <a class="link" href="notebook/index.html">All five notes</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" id="contact" tabindex="-1">
+    <div class="contact-grid">
+      <div><h2>Get in touch.</h2> <p>Have a role or a systems problem in mind? <br>Tell me what your team is working on.</p></div>
+      <div class="contact-details">
+        <div class="address"><a href="mailto:loganjuhl@proton.me">loganjuhl@proton.me</a>
+          <button type="button" hidden class="copy icon-btn" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg></button>
+          <span role="status" class="copy-status"></span>
+        </div>
+        <nav aria-label="Profiles and résumé">
+          <a href="https://www.linkedin.com/in/loganjuhl" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/LoganJuhl" rel="noreferrer">GitHub</a>
+          <a href="assets/downloads/Logan-Juhl-Resume.pdf" download>Résumé (PDF)</a>
+        </nav>
+      </div>
+    </div>
+    <div class="end"><span>© 2026 Logan McKinley Juhl</span> <a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>

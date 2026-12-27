@@ -1,0 +1,47 @@
+# Logan McKinley Juhl
+
+> Logan McKinley Juhl is an enterprise systems analyst. As Budget Systems Analyst at Boise State University, he manages Axiom Budget and its Oracle integrations.
+
+He previously served as lead analyst for Banner HR and payroll at the University of Alaska System. He uses SQL and Python to reconcile data and Automic to automate reports. He holds an MBA with a cybersecurity concentration.
+
+## Professional background
+
+- [Portfolio](https://loganjuhl.com/)
+- [About Logan](https://loganjuhl.com/about/)
+- [Résumé and work history](https://loganjuhl.com/resume/)
+- [Download the résumé (PDF)](https://loganjuhl.com/assets/downloads/Logan-Juhl-Resume.pdf)
+- [Boise State University — Budget Systems Analyst](https://loganjuhl.com/resume/#role-bsu)
+- [University of Alaska System — HRIS Business Analyst](https://loganjuhl.com/resume/#role-ua-ba)
+- [Technical skills](https://loganjuhl.com/resume/#skills-title)
+- [Education](https://loganjuhl.com/resume/#education-title)
+
+## Selected work
+
+- [All selected work](https://loganjuhl.com/#work)
+- [Boise State University — Axiom Budget reporting](https://loganjuhl.com/work/all-budget-report/)
+- [All Budget Report — correcting a double-counted salary adjustment](https://loganjuhl.com/work/all-budget-report/#correction)
+- [Budget vs. Actuals — 57% shorter load time in testing](https://loganjuhl.com/work/all-budget-report/#performance)
+- [University of Alaska System — payroll and HR automation](https://loganjuhl.com/work/recurring-processing/)
+- [The rejected direct deposit file — SQL investigation and coordinated resubmission](https://loganjuhl.com/work/recurring-processing/#payroll)
+- [Data integrity reporting — 15–18 SQL reports in six minutes, 3 staff hours saved per month](https://loganjuhl.com/work/recurring-processing/#reporting)
+- [Month-end and quarter-end processing with IT — at least 8 staff hours saved per month, estimated at over 24 per quarter](https://loganjuhl.com/work/recurring-processing/#closing)
+
+## Independent software
+
+- [Copy All Note — an open-source TypeScript plugin for Obsidian](https://loganjuhl.com/work/copy-all-note/)
+- [Local copying and privacy](https://loganjuhl.com/work/copy-all-note/#security-by-design)
+- [Copy All Note source code](https://github.com/LoganJuhl/copy-all-note)
+
+## Notebook
+
+- [Personal notes on systems analysis](https://loganjuhl.com/notebook/)
+- [Map the architecture before changing the system](https://loganjuhl.com/notebook/#drawing-the-map)
+- [Find the Root Cause — How I approach identifying a solution](https://loganjuhl.com/notebook/#upstream)
+- [Protect SMEs’ time — I love this kind of work](https://loganjuhl.com/notebook/#expert-time)
+- [Earn trust through verification](https://loganjuhl.com/notebook/#verification)
+- [Document and invest in your knowledge base](https://loganjuhl.com/notebook/#leaving-context)
+
+## Professional profiles
+
+- [LinkedIn](https://www.linkedin.com/in/loganjuhl)
+- [GitHub](https://github.com/LoganJuhl)
