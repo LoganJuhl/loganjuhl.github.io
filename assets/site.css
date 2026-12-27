@@ -350,6 +350,7 @@ code{font:inherit}
 @media(max-width:23.5rem){
   :root{--gutter:1rem}
   .mast nav{font-size:.85rem;column-gap:.4rem}
+  .mast-ridge:focus-visible{outline-offset:0}
   .hero{padding-top:2.1rem}
   .intro .actions{column-gap:1.15rem}
   .actions a{font-size:.88rem}
