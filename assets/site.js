@@ -303,10 +303,12 @@ const readingLine = {
           row.hidden = !!select.value && row.cells[0].textContent !== select.value;
           if(!row.hidden) amount += Number(row.cells[2].textContent.replace(/[$,]/g,''));
         }
-        total.textContent = dollars.format(amount);
+        const formatted = dollars.format(amount);
+        if (total.textContent !== formatted) total.textContent = formatted;
       }
       select.parentElement.hidden = false;
       select.addEventListener('change',filter);
+      window.addEventListener('pageshow',filter);
       filter();
     }
   });
