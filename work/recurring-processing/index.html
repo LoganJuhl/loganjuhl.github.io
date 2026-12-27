@@ -57,7 +57,7 @@
       <header class="case-head">
         <p class="kicker">University of Alaska System <span>/</span> HR and payroll</p>
         <h1>The $0 deposit.</h1>
-        <p class="lede">The entire direct deposit file was rejected, putting thousands of employees at risk of being paid late. I corrected the invalid ACH transaction code and built a report to flag zero-dollar deposits before payday.</p>
+        <p class="lede">The entire direct deposit file was rejected, putting thousands of employees at risk of being paid late. I reviewed the file, identified the invalid ACH transaction code and directed our applications team to remove the offending entry. I then built a report to flag zero-dollar deposits before payday.</p>
       </header>
       <div class="case-grid">
         <div class="role-meta">
@@ -77,13 +77,13 @@
           <p>I followed up with the employee to explain what had happened. Then I built and deployed an error report that flags zero-dollar deposits early in the pay week. It sends a detailed notice so the University of Alaska payroll team has time to investigate and resolve issues before the file goes to the bank.</p>
 
           <h2 id="reporting">Automated Data Integrity Reporting</h2>
-          <p>An analyst used to run 15–18 reports from a laptop using SQL Developer or Toad. They had to save and rename each file, then email it to the team responsible for reviewing it. That work took two to three hours a month.</p>
+          <p>An analyst used to run reports from a laptop using SQL Developer or Toad. They had to save and rename each file, then email it to the team responsible for reviewing it. That work took about three hours of analyst time a month.</p>
           <p>I independently built, configured and deployed an Automic chain that runs the SQL, captures the results and emails each report to the right team. The entire process runs without supervision and takes roughly six minutes from the first query to the last email.</p>
           <p>Take the four tax checks that run before payroll. When a check flags a record, the subject matter expert (SME) responsible for it gets the details and correction steps in their inbox first thing in the morning. The SME can go straight to the record, fix the issue and move on to higher-value work.</p>
 
           <h2 id="closing">Closing the month and quarter</h2>
           <p>I did much of the groundwork for a separate Automic chain and worked with IT to automate month-end and quarter-end processing. The Pre-Month End Chain gave our team time to catch and correct errors before they could bring processing to a halt.</p>
-          <p>At month-end, an analyst could spend eight hours or more running reports, capturing results, notifying teams, coordinating corrections and waiting for replies. The scheduled work can now run unattended. The estimated savings across month-end and quarter-end processing come to <strong>over 24 staff hours per quarter</strong>.</p>
+          <p>At month-end, an analyst could spend eight hours or more running reports, capturing results, notifying teams, coordinating corrections and waiting for replies. The scheduled work can now run unattended. The estimated savings across month-end and quarter-end processing come to at least eight staff hours per month, or <strong>at least 24 staff hours per quarter</strong>.</p>
           <a class="link" href="../../notebook/index.html#expert-time">Why I focus on protecting expert time</a>
         </div>
       </div>
