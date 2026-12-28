@@ -403,6 +403,8 @@ code{font:inherit}
 }
 /* Leave the normal gutters intact when the viewport already excludes the cutout. */
 @media screen{
+  /* Preserve the light palette when the browser would automatically darken it. */
+  :root[data-theme=light]{color-scheme:only light}
   :root{--inset:max(0px,max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)) + .75rem - var(--gutter))}
   .mast{padding-top:env(safe-area-inset-top,0px)}
   .wrap{width:min(calc(100% - 2 * (var(--gutter) + var(--inset))),72.5rem)}
