@@ -78,6 +78,37 @@ const readingLine = {
     }
     placeControls();
     narrow.addEventListener('change',placeControls);
+    // Hand off only keyboard focus that the reader hasn't scrolled away from.
+    let transferred;
+    for (const link of document.querySelectorAll('.report-role .case-index a')) {
+      link.addEventListener('focus',()=>{
+        if (!link.matches(':focus-visible'))return;
+        const stop=new AbortController();
+        const {signal}=stop;
+        let width,height,y;
+        function settle(){
+          y=null;
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            width=innerWidth;
+            height=innerHeight;
+            y=scrollY;
+          }));
+        }
+        settle();
+        window.addEventListener('resize',settle,{signal});
+        window.addEventListener('scroll',()=>{
+          if (y!==null && width===innerWidth && height===innerHeight && Math.abs(scrollY-y)>2)stop.abort();
+        },{passive:true,signal});
+        signal.addEventListener('abort',()=>{transferred=null;},{once:true});
+        link.addEventListener('blur',event=>{
+          if (event.relatedTarget || link.getClientRects().length)return stop.abort();
+          transferred=document.querySelector('.report-summary a[href="'+link.hash+'"]');
+          transferred?.addEventListener('blur',()=>stop.abort(),{once:true,signal});
+          transferred?.focus();
+          settle();
+        },{once:true,signal});
+      });
+    }
     btn.hidden = false;
     // One preference covers the opening trace and scroll motion.
     const still = new URLSearchParams(location.search).has('static');
@@ -110,6 +141,9 @@ const readingLine = {
       syncMotion();
     });
     for (const query of [reduced,forced]) query.addEventListener('change',syncMotion);
+    window.addEventListener('storage',event=>{
+      if (event.key===pauseKey || event.key===null)restoreMotion();
+    });
     window.addEventListener('pageshow',restoreMotion);
     restoreMotion();
     // Match fragment navigation and sidebars to the actual header,
@@ -160,7 +194,7 @@ const readingLine = {
     window.addEventListener('resize',()=>{
       measureMast();
       const focus = document.activeElement;
-      if (!focus?.matches(':focus-visible') || !(mast.contains(focus) || focus.closest(sidebarSelector)))return;
+      if (!focus?.matches(':focus-visible') || !(mast.contains(focus) || focus===transferred || focus.closest(sidebarSelector)))return;
       const rect = focus.getBoundingClientRect();
       const inset = mast.contains(focus) ? 0 : Math.max(0,mast.getBoundingClientRect().bottom);
       if (rect.top<inset || rect.bottom>innerHeight)focus.scrollIntoView({block:'nearest'});
@@ -183,7 +217,7 @@ const readingLine = {
     });
     const navigation=performance.getEntriesByType?.('navigation')[0]?.type;
     // Only a visible fragment is a useful landmark if the next page rotates.
-    window.addEventListener('pagehide',()=>{
+    function saveReading(){
       if (root.classList.contains('routing'))return;
       const target=document.querySelector('main :target');
       if (!target)return;
@@ -195,13 +229,14 @@ const readingLine = {
         depth:rect.top<edge-2 ? (edge-rect.top)/rect.height : 0
       } : null;
       try { history.replaceState({...history.state,reading},''); } catch {}
-    });
-    window.addEventListener('pageshow', event => {
-      restoreTheme();
+    }
+    window.addEventListener('pagehide',saveReading);
+    function restorePage(event){
+      if (event.type==='pageshow')restoreTheme();
       const initial=arrival;
       arrival=null;
       const direct=initial && navigation==='navigate' && document.getElementById(location.hash.slice(1))?.closest('main');
-      if (root.classList.contains('routing') || (!direct && !event.persisted && navigation!=='back_forward')){
+      if (history.state?.noteLanding || root.classList.contains('routing') || (!direct && !event.persisted && event.type==='pageshow' && navigation!=='back_forward')){
         initial?.abort();
         return;
       }
@@ -247,13 +282,115 @@ const readingLine = {
         if (saved.depth){
           const change=passage?.delta ?? (rect.top-edge+rect.height*saved.depth);
           if (Math.abs(change)>2)window.scrollTo(0,scrollY+change);
+          // A later Forward and Back can reuse this new scroll offset.
+          if (event.type==='hashchange')saveReading();
         }else if (rect.top<edge-2 || rect.top>=innerHeight)
           target.scrollIntoView({block:'start'});
       }
       // Native history can reapply the obsolete pixels on the first frame.
       if (home)setTimeout(restore,0);
       else requestAnimationFrame(()=>requestAnimationFrame(restore));
-    });
+    }
+    window.addEventListener('pageshow',restorePage);
+
+    // Follow only untouched Notebook landings. Unlike a hash, the flag
+    // belongs to one history entry and is cleared when the reader moves.
+    if (contents && document.body.classList.contains('notebook')) {
+      let point, clicked, movedBeforeLoad=false, startWidth=innerWidth;
+      function remember(value){
+        if (!!history.state?.noteLanding===value)return;
+        const state={...history.state};
+        if (value)state.noteLanding=true;
+        else delete state.noteLanding;
+        try { history.replaceState(state,''); } catch {}
+      }
+      function settle(p,checkStart=false){
+        const turn=++p.turn;
+        p.y=null;
+        requestAnimationFrame(()=>document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+          if (point!==p || p.turn!==turn || p.hash!==location.hash || p.released)return;
+          if (document.getSelection()?.isCollapsed===false)return;
+          const rect=p.target.getBoundingClientRect();
+          const edge=Math.max(0,mast.getBoundingClientRect().bottom);
+          // Find and assistive scrolling can move the page before load
+          // without a key event. Require a visible, nearby original landing.
+          if (checkStart && p.width===innerWidth){
+            const margin=parseFloat(getComputedStyle(p.target).scrollMarginTop);
+            const end=scrollY+innerHeight>=root.scrollHeight-2;
+            if (rect.top<edge-2 || rect.top>=innerHeight || (!end && rect.top>margin+edge)) {
+              point=null;
+              return;
+            }
+          }
+          if (rect.top<edge-2 || rect.top>=innerHeight-44)
+            p.target.scrollIntoView({block:'start'});
+          p.y=scrollY;
+          p.width=innerWidth;
+          remember(true);
+        })));
+      }
+      function follow(fresh,checkStart=false){
+        // Firefox can apply :target after pageshow on a cold load.
+        const target=document.getElementById(location.hash.slice(1));
+        point=null;
+        if (!target?.matches('.notes article,footer') || (!fresh && !history.state?.noteLanding))return;
+        point={target,hash:location.hash,width:innerWidth,turn:0};
+        settle(point,checkStart);
+      }
+      window.addEventListener('pageshow',event=>{
+        const fresh=!event.persisted && navigation==='navigate' && startWidth>0;
+        const turned=startWidth!==innerWidth;
+        follow(fresh && !(turned && movedBeforeLoad),fresh && !turned);
+      });
+      window.addEventListener('pagehide',()=>{point=null;});
+      window.addEventListener('hashchange',event=>{
+        follow(clicked===location.hash);
+        clicked=null;
+        if (!point && history.state?.reading?.depth)restorePage(event);
+      });
+      document.addEventListener('click',event=>{
+        const link=event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+        clicked=link.hash;
+        if (location.hash===clicked) {
+          follow(true);
+          clicked=null;
+        } else if (document.querySelector('.notes article:target') && !history.state?.noteLanding)saveReading();
+      });
+      for (const type of ['wheel','pointerdown','touchstart','touchmove','keydown'])
+        window.addEventListener(type,event=>{
+          startWidth=0;
+          if (!point)return;
+          point.released=true;
+          if (type==='wheel' || type==='touchmove' ||
+              (type==='keydown' && [' ','PageDown','PageUp','Home','End','ArrowUp','ArrowDown'].includes(event.key)))
+            remember(false);
+        },{passive:true});
+      window.addEventListener('scroll',()=>{
+        // A silent scroll away before the first font swap also releases
+        // the landing, even if the device turns before pageshow.
+        if (!point && startWidth===innerWidth && document.readyState==='interactive' && scrollY>0){
+          const box=document.querySelector('.notes article:target')?.getBoundingClientRect();
+          if (box)movedBeforeLoad=box.top<0 || box.top>=innerHeight;
+        }
+        if (point?.hash===location.hash && point.y!=null && point.width===innerWidth && Math.abs(scrollY-point.y)>2){
+          remember(false);
+          point=null;
+        }
+      },{passive:true});
+      window.addEventListener('resize',()=>{
+        if (point && !point.released && point.width!==innerWidth)settle(point);
+      });
+    }
+
+    // Some browsers leave only the lower edge of the linked scorecard in view.
+    const card=document.querySelector('.home .scorecard');
+    card?.addEventListener('focus',()=>requestAnimationFrame(()=>{
+      if (!card.matches(':focus-visible'))return;
+      const box=card.getBoundingClientRect();
+      const edge=Math.max(0,mast.getBoundingClientRect().bottom);
+      if (box.top<edge)card.scrollIntoView({block:'start'});
+    }));
 
     const copy = document.querySelector('.copy');
     if (navigator.clipboard?.writeText) {
@@ -310,6 +447,14 @@ const readingLine = {
         }
         const formatted = dollars.format(amount);
         if (total.textContent !== formatted) total.textContent = formatted;
+      }
+      // Keep the filter still when custom spacing widens the longest option.
+      if (window.ResizeObserver) {
+        const reserve=new ResizeObserver(([entry])=>{
+          const width=entry.borderBoxSize?.[0]?.inlineSize;
+          if (!select.value && width)select.style.setProperty('--all-width',width+'px');
+        });
+        reserve.observe(select,{box:'border-box'});
       }
       select.parentElement.hidden = false;
       select.addEventListener('change',filter);

@@ -241,6 +241,11 @@ code{font:inherit}
 .report :is(td,th):last-child{padding-right:0;text-align:right}
 .report label{display:flex;align-items:center;gap:1rem;margin:1rem 0;flex-wrap:wrap}
 .report select{appearance:none;scroll-margin-bottom:.8rem;padding:.58rem 2.55rem .58rem .8rem;background:linear-gradient(45deg,transparent 49%,var(--ink) 50%) right 1.06rem center/6px 6px no-repeat,linear-gradient(135deg,var(--ink) 49%,transparent 50%) right .7rem center/6px 6px no-repeat,var(--paper);border:1px solid var(--strong);border-radius:.25rem;min-height:2.75rem}
+/* Include a reader's extra letter spacing in the widest option's width. */
+@media (forced-colors:none){
+  .report select:has(> option:first-child:checked){field-sizing:content}
+  .report select:not(:has(> option:first-child:checked)){min-inline-size:min(100%,var(--all-width,0px))}
+}
 .note-demo div p strong{color:var(--accent)}
 /* Résumé */
 .resume-layout{max-width:60rem;margin:auto}
@@ -442,7 +447,7 @@ code{font:inherit}
   .report select{appearance:auto}
 }
 @media print{
-  :root,:root[data-theme=dark]{--paper:white;--body:black;--ink:black;--soft:#333;--accent:#222;--line:#aaa;--wash:#eee;--strong:#333;--gutter:0;--space:1.5rem}
+  :root,:root[data-theme=dark]{color-scheme:light;--paper:white;--score:#137446;--body:black;--ink:black;--soft:#333;--accent:#222;--line:#aaa;--wash:#eee;--strong:#333;--gutter:0;--space:1.5rem}
   body{font-size:10pt;line-height:1.35}
   .resume .mast,.error .mast,.mast nav,.mast-ridge,.skip,.actions,.icon-btn,.pager,footer,.ridge,.contents,.switch,.report label,.report #rows,.link{display:none!important}
   .mast{position:static!important}
