@@ -191,6 +191,16 @@ body:not(.home) .motion,:root:not(.ridge-ready) .motion,.ridge-fallback .motion{
 .prose h2:not(:first-child){margin-top:1.25em}
 .prose>p,.prose article>p,.prose .link{margin-top:1.2em}
 .prose .scope{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.5rem}
+.recognition{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);break-inside:avoid}
+.recognition h2{font:600 1rem/1.5 var(--sans);letter-spacing:normal}
+.recognition blockquote{margin:.65em 0;font-size:1.22em;line-height:1.4;text-wrap:pretty}
+.recognition figcaption,.award-location{font:400 .925rem/1.55 var(--sans);color:var(--soft);text-wrap:balance}
+.award-location{display:block;margin-top:.15rem}
+@media print{
+  .prose:has(>.recognition){line-height:1.48}
+  .recognition{margin-top:1rem;padding-top:.7rem}
+  .recognition blockquote{font-size:12pt;margin:.35em 0}
+}
 .prose .timing{margin:2rem 0}
 .pager{justify-content:space-between;padding:1.5rem 0;margin-bottom:2.5rem;border-color:var(--line);row-gap:.25rem}
 .contents{display:flex;align-items:start;flex-direction:column;gap:0}
