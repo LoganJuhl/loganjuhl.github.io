@@ -70,55 +70,64 @@
     </section>
     <section id="work" class="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected work.</h2>
-      <article class="story">
-        <div>
-          <p class="kicker">Boise State University <span>/</span> <strong>All Budget Report</strong></p>
-          <h3><a href="work/all-budget-report/index.html">One adjustment, counted twice <small>(Missing Identifiers)</small></a></h3>
-          <p>I was asked to investigate inflated salary totals in Axiom Budget. I fixed a calculation that counted the same adjustment twice and restored the drill-down to individual entries.</p>
-          <a class="link" href="work/all-budget-report/index.html">Trace the salary total</a>
-        </div>
-        <div class="benchmark">
-          <p class="sample-label">Budget vs. Actuals Report</p>
-          <figure class="timing">
-            <div><span>Before</span> <strong>30.9 sec</strong></div>
-            <div><span>After</span> <strong>13.2 sec</strong></div>
-            <figcaption>I moved the position-level calculations to a scheduled job. Load time fell by 57% in testing.</figcaption>
-          </figure>
-          <a class="link" href="work/all-budget-report/index.html#performance">How I reduced load time</a>
-        </div>
-      </article>
-      <article class="story">
-        <div>
-          <p class="kicker">University of Alaska System <span>/</span> HR and payroll</p>
-          <h3><a href="work/recurring-processing/index.html">The $0 deposit</a></h3>
-          <p>I traced a rejected payroll file to a zero-dollar entry. With less than three hours to the bank’s deadline, I coordinated resubmission. Direct deposits stayed on schedule.</p>
-          <a class="link" href="work/recurring-processing/index.html">How I traced the rejection</a>
-        </div>
-        <div class="automation-summary">
-          <dl>
-            <div><dt>HR data integrity</dt> <dd>I built an Automic chain that runs SQL reports, captures the results and emails them to the right teams. It saves about three hours of analyst time each month.</dd></div>
-            <div><dt>Month-end and quarter-end</dt> <dd>I worked with IT to automate closing tasks. Estimated savings are at least 24 staff hours per quarter.</dd></div>
-          </dl>
-          <a class="link" href="work/recurring-processing/index.html#reporting">Explore both automations</a>
+      <article aria-labelledby="boise-heading">
+        <h3 id="boise-heading">Boise State University</h3>
+        <div class="story">
+          <div>
+            <h4>All Budget Report</h4>
+            <h5><a href="work/all-budget-report/index.html">One adjustment, counted twice <small>(Missing Identifiers)</small></a></h5>
+            <p>I was asked to investigate inflated salary totals in Axiom Budget. I fixed a calculation that counted the same adjustment twice and restored the drill-down to individual entries.</p>
+            <a class="link" href="work/all-budget-report/index.html">Trace the salary total</a>
+          </div>
+          <div class="benchmark">
+            <h4>Budget vs. Actuals Report</h4>
+            <figure class="timing">
+              <div><span>Before</span> <strong>30.9 sec</strong></div>
+              <div><span>After</span> <strong>13.2 sec</strong></div>
+              <figcaption>I moved the position-level calculations to a scheduled job. Load time fell by 57% in testing.</figcaption>
+            </figure>
+            <a class="link" href="work/all-budget-report/index.html#performance">How I reduced load time</a>
+          </div>
         </div>
       </article>
-      <article class="story" id="copy">
-        <div>
-          <p class="kicker">Independent software <span>/</span> Obsidian</p>
-          <h3><a href="work/copy-all-note/index.html">Copy All Note</a></h3>
-          <p>I use Obsidian as a mind map to outline ideas and think through problems. Copying and pasting between Obsidian and an AI chat was clunky.</p>
-          <p>So I built a plugin that adds a button to the note header. One tap copies the entire note to your clipboard as Markdown.</p>
-          <a class="link" href="https://community.obsidian.md/plugins/copy-all-note" rel="noreferrer">View the plugin on Obsidian</a>
+      <article aria-labelledby="alaska-heading">
+        <h3 id="alaska-heading">University of Alaska System</h3>
+        <div class="story">
+          <div>
+            <h4>HR and payroll</h4>
+            <h5><a href="work/recurring-processing/index.html">The $0 deposit</a></h5>
+            <p>I traced a rejected payroll file to a zero-dollar entry. With less than three hours to the bank’s deadline, I coordinated resubmission. Direct deposits stayed on schedule.</p>
+            <a class="link" href="work/recurring-processing/index.html">How I traced the rejection</a>
+          </div>
+          <div class="automation-summary">
+            <div class="automations">
+              <div><h4>HR data integrity</h4> <p>I built an Automic chain that runs SQL reports, captures the results and emails them to the right teams. It saves about three hours of analyst time each month.</p></div>
+              <div><h4>Month-end and quarter-end</h4> <p>I worked with IT to automate closing tasks. Estimated savings are at least 24 staff hours per quarter.</p></div>
+            </div>
+            <a class="link" href="work/recurring-processing/index.html#reporting">Explore both automations</a>
+          </div>
         </div>
-        <div class="plugin-proof">
-          <a class="scorecard" href="https://community.obsidian.md/plugins/copy-all-note#scorecard" rel="noreferrer">
-            <span class="score-title">Obsidian Community scorecard</span>
-            <span class="score-source">Automated checks for version 0.1.3</span>
-            <span class="rating"><span>Health</span> <strong>Excellent</strong><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <span class="rating"><span>Review</span> <strong>Passed</strong><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <span class="score-date">Checked <time datetime="2026-12-20">Dec 20, 2026</time></span>
-          </a>
-          <a class="link" href="work/copy-all-note/index.html">Try the example and read the code</a>
+      </article>
+      <article id="copy" aria-labelledby="software-heading">
+        <h3 id="software-heading">Independent software</h3>
+        <div class="story">
+          <div>
+            <h4>Obsidian</h4>
+            <h5><a href="work/copy-all-note/index.html">Copy All Note</a></h5>
+            <p>I use Obsidian as a mind map to outline ideas and think through problems. Copying and pasting between Obsidian and an AI chat was clunky.</p>
+            <p>So I built a plugin that adds a button to the note header. One tap copies the entire note to your clipboard as Markdown.</p>
+            <a class="link" href="https://community.obsidian.md/plugins/copy-all-note" rel="noreferrer">View the plugin on Obsidian</a>
+          </div>
+          <div class="plugin-proof">
+            <a class="scorecard" href="https://community.obsidian.md/plugins/copy-all-note#scorecard" rel="noreferrer">
+              <span class="score-title">Obsidian Community scorecard</span>
+              <span class="score-source">Automated checks for version 0.1.3</span>
+              <span class="rating"><span>Health</span> <strong>Excellent</strong><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+              <span class="rating"><span>Review</span> <strong>Passed</strong><span class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+              <span class="score-date">Checked <time datetime="2026-12-20">Dec 20, 2026</time></span>
+            </a>
+            <a class="link" href="work/copy-all-note/index.html">Try the example and read the code</a>
+          </div>
         </div>
       </article>
     </section>
