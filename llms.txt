@@ -2,7 +2,7 @@
 
 > Logan McKinley Juhl is an enterprise systems analyst. As Budget Systems Analyst at Boise State University, he manages Axiom Budget and its Oracle integrations.
 
-He previously served as lead analyst for Banner HR and payroll at the University of Alaska System. He uses SQL and Python to reconcile data and Automic to automate reports. He holds an MBA with a cybersecurity concentration.
+He previously served as the analyst responsible for Banner HR and payroll at the University of Alaska System. He uses SQL and Python to reconcile data and Automic to automate reports. He holds an MBA with a cybersecurity concentration.
 
 ## Professional background
 
